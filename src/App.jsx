@@ -84,9 +84,55 @@ export default function App() {
   )
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     document.body.dataset.page = active
   }, [active])
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll('main > section[id]'))
+    let frame = 0
+
+    const updateActiveSection = () => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        const marker = window.innerHeight * 0.34
+        let current = sections[0]?.id ?? 'home'
+
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top > marker) break
+          current = section.id
+        }
+
+        setActive(current)
+      })
+    }
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    updateActiveSection()
+
+    const initialHash = decodeURIComponent(window.location.hash.slice(1))
+    if (initialHash) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(initialHash)?.scrollIntoView({ block: 'start' })
+      })
+    }
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [])
+
+  const handleSelect = (id) => {
+    const target = document.getElementById(id)
+    if (!target) return
+
+    setActive(id)
+    window.history.replaceState(null, '', `#${id}`)
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
+  }
 
   useEffect(() => {
     const startedAt = performance.now()
@@ -151,12 +197,11 @@ export default function App() {
         </div>
       )}
       <SpaceScene active={active} />
-      <Navbar active={active} onSelect={setActive} birthday={birthday} />
+      <Navbar active={active} onSelect={handleSelect} birthday={birthday} />
       <main>
-        {active === 'home' && <Hero onSelect={setActive} contact={contact} />}
+        <Hero onSelect={handleSelect} contact={contact} />
 
-        {active === 'about' && (
-          <Section id="about" title="About Me">
+        <Section id="about" title="About Me">
             <div className="about">
               <img src="/profile-preview.jpg" alt="Aritra Das" className="about-photo" loading="lazy" decoding="async" />
               <div className="about-content">
@@ -172,11 +217,9 @@ export default function App() {
                 <p className="about-learning"><span className="learning-indicator" /> Currently learning Python and C++</p>
               </div>
             </div>
-          </Section>
-        )}
+        </Section>
 
-        {active === 'education' && (
-          <Section id="education" title="Education">
+        <Section id="education" title="Education">
             {education.length === 0 ? (
               <p className="empty">Education details coming soon.</p>
             ) : (
@@ -202,11 +245,9 @@ export default function App() {
                 ))}
               </div>
             )}
-          </Section>
-        )}
+        </Section>
 
-        {active === 'skills' && (
-          <Section id="skills" title="Technical Skills">
+        <Section id="skills" title="Technical Skills">
             <div className="skills-ambient" aria-hidden="true">
               {[0, 1].map((row) => (
                 <div className={`skills-ambient-row ${row === 1 ? 'reverse' : ''}`} key={row}>
@@ -241,11 +282,9 @@ export default function App() {
                 </div>
               </div>
             )}
-          </Section>
-        )}
+        </Section>
 
-        {active === 'projects' && (
-          <Section id="projects" title="Projects">
+        <Section id="projects" title="Projects">
             <CardList
               items={projects}
               empty="Projects jald hi add honge."
@@ -270,11 +309,9 @@ export default function App() {
                 </>
               )}
             />
-          </Section>
-        )}
+        </Section>
 
-        {active === 'hackathons' && (
-          <Section id="hackathons" title="Hackathons and Workshops">
+        <Section id="hackathons" title="Hackathons and Workshops">
             <CardList
               items={hackathons}
               empty="Jald hi add hoga."
@@ -289,11 +326,9 @@ export default function App() {
                 </>
               )}
             />
-          </Section>
-        )}
+        </Section>
 
-        {active === 'internships' && (
-          <Section id="internships" title="Internships">
+        <Section id="internships" title="Internships">
             <CardList
               items={internships}
               empty="Internship details will be added here."
@@ -311,10 +346,8 @@ export default function App() {
                 </>
               )}
             />
-          </Section>
-        )}
+        </Section>
 
-       {active === 'certificates' && (
   <Section id="certificates" title="Certificates and Achievements">
     <p className="certificates-intro">
       A collection of certificates, hackathon participation, and other milestones.
@@ -401,28 +434,21 @@ export default function App() {
       )}
     />
   </Section>
-)}
 
-        {active === 'journey' && (
-          <Section id="journey" title="My Journey">
+        <Section id="journey" title="My Journey">
             <JourneyTimeline items={journey} />
-          </Section>
-        )}
+        </Section>
 
-        {active === 'resume' && (
-          <Section id="resume" title="Resume">
+        <Section id="resume" title="Resume">
             <div className="resume-actions">
               <a href="/resume.pdf" className="btn" download="Aritra_Das_Resume.pdf">Download Resume</a>
               <a href="/resume.pdf" className="btn resume-preview" target="_blank" rel="noreferrer">Preview Resume ↗</a>
             </div>
-          </Section>
-        )}
+        </Section>
 
-        {active === 'contact' && (
-          <Section id="contact" title="Contact Me">
+        <Section id="contact" title="Contact Me">
             <ContactSection contact={contact} />
-          </Section>
-        )}
+        </Section>
       </main>
 
       {selectedEducation && (
@@ -481,7 +507,7 @@ export default function App() {
                 setEducationCertificateInstitution(selectedEducation.title)
                 setCertificateCategory('Education')
                 setSelectedEducation(null)
-                setActive('certificates')
+                handleSelect('certificates')
               }}
             >
               View Certificates
