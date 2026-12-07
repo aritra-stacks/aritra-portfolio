@@ -76,6 +76,7 @@ function EventPostMenu({ posts, title }) {
 
 export default function App() {
   const [active, setActive] = useState('home')
+  const [loaderState, setLoaderState] = useState('showing')
   const [selectedEducation, setSelectedEducation] = useState(null)
   const [certificateCategory, setCertificateCategory] = useState('Education')
   const [educationCertificateInstitution, setEducationCertificateInstitution] = useState(
@@ -88,6 +89,41 @@ export default function App() {
   }, [active])
 
   useEffect(() => {
+    const startedAt = performance.now()
+    let finishTimer
+    let exitTimer
+    let fallbackTimer
+    let finished = false
+
+    const finishLoading = () => {
+      if (finished) return
+      finished = true
+      window.clearTimeout(fallbackTimer)
+
+      const minimumDisplayTime = 900
+      const remainingTime = Math.max(0, minimumDisplayTime - (performance.now() - startedAt))
+      finishTimer = window.setTimeout(() => {
+        setLoaderState('exiting')
+        exitTimer = window.setTimeout(() => setLoaderState('hidden'), 450)
+      }, remainingTime)
+    }
+
+    if (document.readyState === 'complete') {
+      finishLoading()
+    } else {
+      window.addEventListener('load', finishLoading, { once: true })
+      fallbackTimer = window.setTimeout(finishLoading, 2500)
+    }
+
+    return () => {
+      window.removeEventListener('load', finishLoading)
+      window.clearTimeout(fallbackTimer)
+      window.clearTimeout(finishTimer)
+      window.clearTimeout(exitTimer)
+    }
+  }, [])
+
+  useEffect(() => {
     if (!selectedEducation) return
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') setSelectedEducation(null)
@@ -98,6 +134,22 @@ export default function App() {
 
   return (
     <>
+      {loaderState !== 'hidden' && (
+        <div
+          className={`startup-loader${loaderState === 'exiting' ? ' is-exiting' : ''}`}
+          role="status"
+          aria-label="Loading Aritra Das's portfolio"
+          aria-hidden={loaderState === 'exiting'}
+        >
+          <div className="startup-loader-orbit" aria-hidden="true">
+            <span className="startup-loader-core">A</span>
+            <span className="startup-loader-satellite" />
+          </div>
+          <p className="startup-loader-name">ARITRA <span>DAS</span></p>
+          <p className="startup-loader-caption">Preparing your portfolio</p>
+          <div className="startup-loader-progress" aria-hidden="true"><span /></div>
+        </div>
+      )}
       <SpaceScene active={active} />
       <Navbar active={active} onSelect={setActive} birthday={birthday} />
       <main>
