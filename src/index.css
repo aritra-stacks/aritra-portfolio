@@ -151,6 +151,22 @@ html { scroll-behavior: smooth; }
   transition: opacity 450ms ease, visibility 450ms ease;
 }
 
+.startup-loader::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(165, 243, 252, 0.9) 0 1px, transparent 2px) 18% 26% / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(196, 181, 253, 0.8) 0 1px, transparent 2px) 79% 22% / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(165, 243, 252, 0.75) 0 1px, transparent 2px) 76% 77% / 100% 100% no-repeat,
+    radial-gradient(circle, rgba(196, 181, 253, 0.8) 0 1px, transparent 2px) 22% 73% / 100% 100% no-repeat;
+  content: '';
+  opacity: 0.35;
+  pointer-events: none;
+  animation: loader-stars 3.2s ease-in-out infinite alternate;
+}
+
+.startup-loader > * { position: relative; z-index: 1; }
+
 .startup-loader.is-exiting {
   opacity: 0;
   visibility: hidden;
@@ -192,6 +208,7 @@ html { scroll-behavior: smooth; }
   color: #fff;
   font-size: 25px;
   font-weight: 700;
+  animation: loader-core-pulse 2.4s ease-in-out infinite;
 }
 
 .startup-loader-satellite {
@@ -210,6 +227,7 @@ html { scroll-behavior: smooth; }
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.32em;
+  animation: loader-text-enter 650ms 100ms both;
 }
 
 .startup-loader-name span { color: #a78bfa; }
@@ -219,6 +237,7 @@ html { scroll-behavior: smooth; }
   color: #a5a8c8;
   font-size: 13px;
   letter-spacing: 0.04em;
+  animation: loader-text-enter 650ms 220ms both;
 }
 
 .startup-loader-progress {
@@ -245,10 +264,22 @@ html { scroll-behavior: smooth; }
   from { transform: translateX(-110%); }
   to { transform: translateX(250%); }
 }
+@keyframes loader-core-pulse {
+  50% { transform: scale(1.06); box-shadow: 0 0 34px rgba(139, 92, 246, 0.58); }
+}
+@keyframes loader-stars { to { opacity: 0.85; } }
+@keyframes loader-text-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .startup-loader,
+  .startup-loader::before,
   .startup-loader-orbit::before,
+  .startup-loader-core,
+  .startup-loader-name,
+  .startup-loader-caption,
   .startup-loader-progress span {
     animation: none;
     transition: none;
@@ -805,9 +836,9 @@ body[data-page='skills'] .skill-chip:hover {
   backdrop-filter: blur(12px);
 }
 .about-photo {
-  width: min(100%, 300px);
-  height: auto;
-  aspect-ratio: auto;
+  width: min(100%, 320px);
+  height: clamp(390px, 38vw, 510px);
+  aspect-ratio: 4 / 5;
   border-radius: 26px;
   object-fit: contain;
   border: 3px solid rgba(167, 139, 250, 0.8);
@@ -863,7 +894,7 @@ body[data-page='skills'] .skill-chip:hover {
 .learning-indicator { width: 8px; height: 8px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 12px rgba(103, 232, 249, 0.8); }
 @media (max-width: 680px) {
   .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .about-photo { width: min(72vw, 230px); }
+  .about-photo { width: min(78vw, 300px); height: min(118vw, 420px); min-height: 340px; }
   .about-tags { justify-content: center; }
   .about-learning { justify-content: center; }
 }
