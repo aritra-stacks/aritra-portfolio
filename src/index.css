@@ -376,6 +376,27 @@ ul { padding-left: 20px; }
   animation: pageIn 0.6s ease;
 }
 
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @keyframes pageIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
@@ -824,7 +845,7 @@ body[data-page='skills'] .skill-chip:hover {
 /* About page */
 .about {
   display: grid;
-  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  grid-template-columns: minmax(250px, 360px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(28px, 5vw, 64px);
   margin-top: 16px;
@@ -836,20 +857,31 @@ body[data-page='skills'] .skill-chip:hover {
   backdrop-filter: blur(12px);
 }
 .about-photo {
-  width: min(100%, 320px);
-  height: clamp(390px, 38vw, 510px);
+  width: min(100%, 350px);
+  height: clamp(430px, 42vw, 560px);
   aspect-ratio: 4 / 5;
   border-radius: 26px;
   object-fit: contain;
   border: 3px solid rgba(167, 139, 250, 0.8);
   background: rgba(8, 7, 22, 0.7);
   box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.08), 0 0 42px rgba(139, 92, 246, 0.25);
-  animation: about-photo-float 5s ease-in-out infinite;
-  transition: filter 0.3s ease;
+  opacity: 0;
+  animation: none;
+  transition: filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.about.is-revealed .about-photo {
+  animation: about-photo-in 850ms cubic-bezier(0.2, 0.75, 0.25, 1) 120ms both,
+    about-photo-float 5.8s ease-in-out 970ms infinite;
 }
 .about-photo:hover {
   animation-play-state: paused;
   filter: drop-shadow(0 0 22px rgba(167, 139, 250, 0.65));
+  border-color: rgba(103, 232, 249, 0.92);
+  box-shadow: 0 0 0 10px rgba(103, 232, 249, 0.08), 0 0 48px rgba(139, 92, 246, 0.42);
+}
+@keyframes about-photo-in {
+  from { opacity: 0; transform: perspective(900px) rotateY(-12deg) translateY(18px) scale(0.96); filter: blur(2px); }
+  to { opacity: 1; transform: perspective(900px) rotateY(0) translateY(0) scale(1); filter: blur(0); }
 }
 @keyframes about-photo-float {
   0%, 100% { transform: translateY(0); }
@@ -894,12 +926,12 @@ body[data-page='skills'] .skill-chip:hover {
 .learning-indicator { width: 8px; height: 8px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 12px rgba(103, 232, 249, 0.8); }
 @media (max-width: 680px) {
   .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .about-photo { width: min(78vw, 300px); height: min(118vw, 420px); min-height: 340px; }
+  .about-photo { width: min(82vw, 330px); height: min(128vw, 460px); min-height: 370px; }
   .about-tags { justify-content: center; }
   .about-learning { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-photo { animation: none; }
+  .about-photo { animation: none !important; opacity: 1; }
   .skills-ambient-track { animation: none; }
 }
 
