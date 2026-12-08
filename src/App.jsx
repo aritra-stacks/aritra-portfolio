@@ -203,7 +203,19 @@ export default function App() {
 
         <Section id="about" title="About Me">
             <div className="about">
-              <img src="/profile-preview.jpg" alt="Aritra Das" className="about-photo" loading="lazy" decoding="async" />
+              <div className="about-portrait">
+                <div className="about-code-card" aria-hidden="true">
+                  <span className="about-code-dots"><i /><i /><i /></span>
+                  <code><b>const</b> aritra = {'{'}</code>
+                  <code>&nbsp; learning: <em>true</em>,</code>
+                  <code>&nbsp; building: <em>&quot;step by step&quot;</em></code>
+                  <code>{'};'}</code>
+                </div>
+                <div className="about-photo-frame">
+                  <img src="/profile-preview.jpg" alt="Aritra Das" className="about-photo" loading="lazy" decoding="async" />
+                </div>
+                <span className="about-photo-label" aria-hidden="true">DEVELOPER IN PROGRESS</span>
+              </div>
               <div className="about-content">
                 <span className="about-eyebrow">CURIOUS BY NATURE · BUILDING STEP BY STEP</span>
                 <h2>Aspiring Software Developer<br /><span>&amp; AI Engineer</span></h2>
