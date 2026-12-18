@@ -2,19 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
-const sectionShortcuts = [
-  ['about', 'About'],
-  ['education', 'Education'],
-  ['skills', 'Skills'],
-  ['projects', 'Projects'],
-  ['hackathons', 'Hackathons'],
-  ['internships', 'Internships'],
-  ['certificates', 'Certificates'],
-  ['journey', 'Journey'],
-  ['resume', 'Resume'],
-  ['contact', 'Contact'],
-]
-
 function SocialMark({ type }) {
   if (type === 'reddit') {
     return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.3a7.8 7.8 0 0 0-6.9 4.1 2.1 2.1 0 1 0-1.7 3.8 5.2 5.2 0 0 0-.1 1c0 3.7 3.9 6.7 8.7 6.7s8.7-3 8.7-6.7a5.2 5.2 0 0 0-.1-1 2.1 2.1 0 1 0-1.7-3.8A7.8 7.8 0 0 0 12 4.3Z" /><path d="m14.8 7.1.9-3.3 2.1.5" /><circle cx="8.8" cy="12.2" r="1" /><circle cx="15.2" cy="12.2" r="1" /><path d="M9.2 15.2a4.3 4.3 0 0 0 5.6 0" /></svg>
@@ -84,16 +71,6 @@ export default function Hero({ onSelect, contact }) {
         >
           Know more
         </a>
-      </div>
-      <div className="section-shortcuts hero-anim">
-        <p>Where would you like to go?</p>
-        <nav aria-label="Choose a portfolio section">
-          {sectionShortcuts.map(([id, label]) => (
-            <button className="section-shortcut" key={id} type="button" onClick={() => onSelect(id)}>
-              {label}<span aria-hidden="true">↗</span>
-            </button>
-          ))}
-        </nav>
       </div>
       <div className="hero-talk hero-anim">
         <span>Want to talk to me?</span>

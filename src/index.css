@@ -456,45 +456,6 @@ main[data-page='contact'] > #contact { display: block; }
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
 }
-.section-shortcuts {
-  width: min(760px, 100%);
-  margin-top: 4px;
-}
-.section-shortcuts > p {
-  margin-bottom: 9px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.section-shortcuts nav {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
-}
-.section-shortcut {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  min-height: 38px;
-  padding: 7px 11px;
-  border: 1px solid rgba(167, 139, 250, 0.3);
-  border-radius: 10px;
-  background: rgba(18, 16, 42, 0.7);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.84rem;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
-}
-.section-shortcut span { color: var(--blue); }
-.section-shortcut:hover,
-.section-shortcut:focus-visible {
-  transform: translateY(-2px);
-  border-color: var(--blue);
-  background: rgba(56, 189, 248, 0.12);
-  outline: none;
-}
 .resume-actions {
   display: flex;
   flex-direction: column;
@@ -1128,7 +1089,6 @@ body[data-page='skills'] .skill-chip:hover {
 
 @media (max-width: 600px) {
   body { overflow-x: hidden; }
-  .section-shortcuts nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   section { padding-inline: 18px; }
   .navbar {
     gap: 8px;
