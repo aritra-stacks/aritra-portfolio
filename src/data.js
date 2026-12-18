@@ -22,6 +22,12 @@ export const interests = ['Artificial Intelligence', 'Machine Learning', 'Data S
 
 export const projects = [
   {
+    title: 'Webcam Gesture Mouse',
+    description: 'A Python app that tracks hand gestures through a webcam to move the cursor, click, drag, scroll, and pause tracking.',
+    tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'PyAutoGUI'],
+    link: 'https://github.com/aritra-stacks/webcam-gestures',
+  },
+  {
     title: 'Personal Portfolio Website',
     description: 'A personal portfolio showcasing my education, technical skills, achievements, workshops, and development journey.',
     tech: ['React.js', 'JavaScript', 'CSS', 'Three.js / React Three Fiber'],

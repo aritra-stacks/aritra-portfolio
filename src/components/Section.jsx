@@ -19,7 +19,9 @@ export default function Section({ id, title, children }) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          entry.target.classList.toggle('is-revealed', entry.isIntersecting)
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-revealed')
+          observer.unobserve(entry.target)
         })
       },
       { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }

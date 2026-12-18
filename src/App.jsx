@@ -84,55 +84,9 @@ export default function App() {
   )
 
   useEffect(() => {
+    window.scrollTo(0, 0)
     document.body.dataset.page = active
   }, [active])
-
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll('main > section[id]'))
-    let frame = 0
-
-    const updateActiveSection = () => {
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        const marker = window.innerHeight * 0.34
-        let current = sections[0]?.id ?? 'home'
-
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top > marker) break
-          current = section.id
-        }
-
-        setActive(current)
-      })
-    }
-
-    window.addEventListener('scroll', updateActiveSection, { passive: true })
-    window.addEventListener('resize', updateActiveSection)
-    updateActiveSection()
-
-    const initialHash = decodeURIComponent(window.location.hash.slice(1))
-    if (initialHash) {
-      window.requestAnimationFrame(() => {
-        document.getElementById(initialHash)?.scrollIntoView({ block: 'start' })
-      })
-    }
-
-    return () => {
-      window.cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', updateActiveSection)
-      window.removeEventListener('resize', updateActiveSection)
-    }
-  }, [])
-
-  const handleSelect = (id) => {
-    const target = document.getElementById(id)
-    if (!target) return
-
-    setActive(id)
-    window.history.replaceState(null, '', `#${id}`)
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' })
-  }
 
   useEffect(() => {
     const startedAt = performance.now()
@@ -197,9 +151,9 @@ export default function App() {
         </div>
       )}
       <SpaceScene active={active} />
-      <Navbar active={active} onSelect={handleSelect} birthday={birthday} />
-      <main>
-        <Hero onSelect={handleSelect} contact={contact} />
+      <Navbar active={active} onSelect={setActive} birthday={birthday} />
+      <main data-page={active}>
+        <Hero onSelect={setActive} contact={contact} />
 
         <Section id="about" title="About Me">
             <div className="about">
@@ -507,7 +461,7 @@ export default function App() {
                 setEducationCertificateInstitution(selectedEducation.title)
                 setCertificateCategory('Education')
                 setSelectedEducation(null)
-                handleSelect('certificates')
+                setActive('certificates')
               }}
             >
               View Certificates
